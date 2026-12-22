@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.3a1](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-gpsd/tree/0.0.3a1) (2026-12-22)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-gpsd/compare/0.0.2a1...0.0.3a1)
+
+**Merged pull requests:**
+
+- fix: make the plugin load with the current ovos-utils and ovos-config [\#1](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-gpsd/pull/1) ([JarbasAl](https://github.com/JarbasAl))
+
 ## [0.0.2a1](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-gpsd/tree/0.0.2a1) (2026-06-16)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-gpsd/compare/239245ef50451bc550d1555b7b76583d857e88f2...0.0.2a1)
