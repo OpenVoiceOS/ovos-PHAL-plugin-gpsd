@@ -1,49 +1,20 @@
 """The plugin turns a gpsd report into a location patch on the bus."""
 import json
 import os
-import socket
-import tempfile
 import threading
 import unittest
 from unittest.mock import patch
 
-# ovos-config reads the paths at import, and the plugin writes a config file
-CONFIG_HOME = tempfile.mkdtemp()
-os.environ["XDG_CONFIG_HOME"] = CONFIG_HOME
-
+from fake_gpsd import FakeGpsd
 from gpsdclient import GPSDClient
 from ovos_plugin_manager.phal import find_phal_plugins
 from ovos_utils.fakebus import FakeBus
 
-VERSION = {"class": "VERSION", "release": "3.25", "rev": "3.25",
-           "proto_major": 3, "proto_minor": 15}
 # the TPV example of the gpsd_json(5) manual page, in the Swiss Alps
 TPV = {"class": "TPV", "device": "/dev/pts/1", "time": "2005-06-08T10:34:48.283Z",
        "ept": 0.005, "lat": 46.498293369, "lon": 7.567411672, "alt": 1343.127,
        "eph": 36.000, "epv": 32.321, "track": 10.3788, "speed": 0.091,
        "climb": -0.085, "mode": 3}
-
-
-class FakeGpsd:
-    """A gpsd that sends each client the same reports."""
-
-    def __init__(self, *reports):
-        self.reports = reports
-        self.client = None
-        self.server = socket.create_server(("127.0.0.1", 0))
-        self.port = self.server.getsockname()[1]
-        threading.Thread(target=self._serve, daemon=True).start()
-
-    def _serve(self):
-        self.client, _ = self.server.accept()
-        for report in (VERSION, *self.reports):
-            line = json.dumps(report, separators=(",", ":"))  # as gpsd does
-            self.client.sendall(line.encode() + b"\n")
-
-    def close(self):
-        if self.client:
-            self.client.close()
-        self.server.close()
 
 
 class TestGpsdReport(unittest.TestCase):
@@ -72,10 +43,10 @@ class TestGpsdReport(unittest.TestCase):
                                "country": {"code": "CH", "name": "CH"}}},
         }
         self.assertEqual(patches, [{"config": {"location": location}}])
-        with open(os.path.join(CONFIG_HOME, "mycroft", "runtime.conf")) as f:
+        config_dir = os.path.join(os.environ["XDG_CONFIG_HOME"], "mycroft")
+        with open(os.path.join(config_dir, "runtime.conf")) as f:
             self.assertEqual(json.load(f), {"location": location})
-        self.assertFalse(os.path.exists(
-            os.path.join(CONFIG_HOME, "mycroft", "mycroft.conf")))
+        self.assertFalse(os.path.exists(os.path.join(config_dir, "mycroft.conf")))
 
 
 if __name__ == "__main__":
