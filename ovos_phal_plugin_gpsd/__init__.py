@@ -4,10 +4,7 @@ import reverse_geocoder
 from gpsdclient import GPSDClient
 from ovos_utils.log import LOG
 from timezonefinder import TimezoneFinder
-try:
-    from ovos_config.config import update_assistant_config
-except ImportError:  # ovos-config < 3.0.0a1
-    from ovos_config.config import update_mycroft_config as update_assistant_config
+from ovos_config.config import update_assistant_config
 from ovos_plugin_manager.phal import PHALPlugin
 from ovos_bus_client.message import Message
 

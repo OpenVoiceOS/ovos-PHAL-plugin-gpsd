@@ -21,10 +21,17 @@ classifiers = [
 ]
 dependencies = [
     "ovos-plugin-manager>=2.1.0,<4.0.0",
+    "ovos-bus-client>=0.0.8",
+    "ovos-config>=3.0.0a1",
+    "ovos-utils>=0.8.5",
     "gpsdclient",
     "reverse_geocoder",
-    "python-geoip-geolite2",
     "timezonefinder"
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest"
 ]
 
 [project.urls]
