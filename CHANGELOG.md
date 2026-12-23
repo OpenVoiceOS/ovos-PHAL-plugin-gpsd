@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.4a1](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-gpsd/tree/0.0.4a1) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-gpsd/compare/0.0.3a2...0.0.4a1)
+
+**Merged pull requests:**
+
+- fix: keep trying to reach gpsd, and read a latitude of 0 [\#9](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-gpsd/pull/9) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.3a2](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-gpsd/tree/0.0.3a2) (2026-12-23)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-gpsd/compare/0.0.3a1...0.0.3a2)
