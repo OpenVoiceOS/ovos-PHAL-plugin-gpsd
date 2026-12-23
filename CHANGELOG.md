@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.3a2](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-gpsd/tree/0.0.3a2) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-gpsd/compare/0.0.3a1...0.0.3a2)
+
+**Merged pull requests:**
+
+- ci: match the hyphen name of reverse-geocoder in the licence exclusion [\#10](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-gpsd/pull/10) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.3a1](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-gpsd/tree/0.0.3a1) (2026-12-22)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-gpsd/compare/0.0.2a1...0.0.3a1)
