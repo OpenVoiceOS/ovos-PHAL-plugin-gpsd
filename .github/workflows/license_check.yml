@@ -17,4 +17,4 @@ jobs:
       # unmodified as a library, which imposes no copyleft on the importing
       # plugin; it is required for offline reverse geocoding.
       exclude_packages: >-
-        (?i:^python-geoip-geolite2([=<>!~ @;].*)?$)|(?i:^reverse_geocoder([=<>!~ @;].*)?$)
+        (?i:^python-geoip-geolite2([=<>!~ @;].*)?$)|(?i:^reverse[-_]geocoder([=<>!~ @;].*)?$)
