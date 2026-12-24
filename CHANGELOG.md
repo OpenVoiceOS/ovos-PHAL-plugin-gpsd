@@ -1,5 +1,29 @@
 # Changelog
 
+## [0.0.4a1](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-gpsd/tree/0.0.4a1) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-gpsd/compare/0.0.3a2...0.0.4a1)
+
+**Merged pull requests:**
+
+- fix: keep trying to reach gpsd, and read a latitude of 0 [\#9](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-gpsd/pull/9) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.0.3a2](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-gpsd/tree/0.0.3a2) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-gpsd/compare/0.0.3a1...0.0.3a2)
+
+**Merged pull requests:**
+
+- ci: match the hyphen name of reverse-geocoder in the licence exclusion [\#10](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-gpsd/pull/10) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.0.3a1](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-gpsd/tree/0.0.3a1) (2026-12-22)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-gpsd/compare/0.0.2a1...0.0.3a1)
+
+**Merged pull requests:**
+
+- fix: make the plugin load with the current ovos-utils and ovos-config [\#1](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-gpsd/pull/1) ([JarbasAl](https://github.com/JarbasAl))
+
 ## [0.0.2a1](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-gpsd/tree/0.0.2a1) (2026-06-16)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-gpsd/compare/239245ef50451bc550d1555b7b76583d857e88f2...0.0.2a1)
