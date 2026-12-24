@@ -1,24 +1,13 @@
 # ovos-PHAL-plugin-gpsd
 <!-- agent-hint
-covers: what the plugin does, the load failure, install and configuration
+covers: what the plugin does, install and configuration
 source: ovos_phal_plugin_gpsd/__init__.py, pyproject.toml
 generated: no
 verify: (c=$(grep -o 'get("decimal_places", [0-9]*' ovos_phal_plugin_gpsd/__init__.py | grep -o '[0-9]*$'); grep -q "\"decimal_places\": $c$" README.md && p=$(grep -o 'port=[0-9]*' ovos_phal_plugin_gpsd/__init__.py | cut -d= -f2) && grep -q "127.0.0.1:$p" README.md)
 see: docs/index.md
 -->
 
-This [OpenVoiceOS](https://github.com/OpenVoiceOS) PHAL plugin reads the position from a `gpsd` daemon. It writes the coordinates, the timezone and the nearest city to the `location` block of the user configuration.
-
-## Limit: the plugin does not load
-
-The code imports `ovos_utils.configuration`, which `ovos-utils` does not have. PHAL logs the failure and continues without the plugin:
-
-```text
-$ python -c 'import ovos_phal_plugin_gpsd'
-ModuleNotFoundError: No module named 'ovos_utils.configuration'
-```
-
-There is no configuration that avoids this failure. The other sections describe what the code does.
+This [OpenVoiceOS](https://github.com/OpenVoiceOS) PHAL plugin reads the position from a `gpsd` daemon. It writes the coordinates, the timezone and the nearest city to the `location` block of the assistant configuration, `~/.config/mycroft/runtime.conf`.
 
 ## Install
 

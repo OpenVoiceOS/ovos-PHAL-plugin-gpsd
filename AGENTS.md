@@ -1,6 +1,6 @@
 # ovos-PHAL-plugin-gpsd
 
-PHAL plugin that reads a `gpsd` stream and writes the device location to the OpenVoiceOS user configuration. The package does not import: `ovos_utils.configuration` is not in `ovos-utils`.
+PHAL plugin that reads a `gpsd` stream and writes the device location to the OpenVoiceOS assistant configuration (`runtime.conf`).
 
 ## Map
 
@@ -16,12 +16,12 @@ PHAL plugin that reads a `gpsd` stream and writes the device location to the Ope
 
 ```bash
 uv venv -p 3.11
-uv pip install --python .venv/bin/python --prerelease=allow -e .
+uv pip install --python .venv/bin/python --prerelease=allow -e '.[test]'
 ```
 
 ## Tests
 
-The repository has no tests. A run of the plugin needs a `gpsd` daemon at `127.0.0.1:2947`.
+Run `.venv/bin/python -m pytest tests`. The tests use a stand-in for `gpsd` (`tests/fake_gpsd.py`), so they need no receiver. A real run of the plugin needs a `gpsd` daemon at `127.0.0.1:2947`.
 
 ## Rules
 

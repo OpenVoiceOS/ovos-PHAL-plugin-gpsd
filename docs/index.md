@@ -3,17 +3,17 @@
 covers: the data flow, the stored location block, the bus messages, the limits
 source: ovos_phal_plugin_gpsd/__init__.py
 generated: no
-verify: (s=ovos_phal_plugin_gpsd/__init__.py; for k in $(sed -n '/^```json/,/^```/p' docs/index.md | grep -o '"[a-z_]*":' | tr -d '":' | sort -u); do grep -q "\"$k\"" $s || exit 1; done; n=$(grep -o 'data_points\[-[0-9]*:\]' $s | grep -o '[0-9][0-9]*'); grep -q "last $n fixes" docs/index.md && for t in $(grep -o '^| `configuration\.[a-z]*`' docs/index.md | cut -d'`' -f2); do grep -q "\"$t\"" $s || exit 1; done)
+verify: (s=ovos_phal_plugin_gpsd/__init__.py; for k in $(sed -n '/^```json/,/^```/p' docs/index.md | grep -o '"[a-z_]*":' | tr -d '":' | sort -u); do grep -q "\"$k\"" $s || exit 1; done; n=$(grep -o 'data_points\[-[0-9]*:\]' $s | grep -o '[0-9][0-9]*'); grep -q "last $n fixes" docs/index.md && for t in $(grep -o '^| `configuration\.[a-z]*`' docs/index.md | cut -d'`' -f2); do grep -q "$t" $s || exit 1; done)
 see: ../README.md
 -->
 
-The plugin turns the fixes of a GPS receiver into the location of the device. This page tells you what it stores and when. The plugin [does not load](../README.md#limit-the-plugin-does-not-load), so the text describes what the code does.
+The plugin turns the fixes of a GPS receiver into the location of the device. This page tells you what it stores and when.
 
 ```mermaid
 flowchart LR
     A[gpsd at 127.0.0.1:2947] -->|TPV records| B[mean of the last 15 fixes]
     B -->|the rounded position changes| C[timezone and city lookup]
-    C --> D[user configuration]
+    C --> D[runtime.conf]
     D --> E[bus messages]
 ```
 
@@ -56,14 +56,14 @@ The `timezone` block has no UTC offset. When a lookup raises an error, the plugi
 
 ## Bus messages
 
-The plugin stores the block in the user configuration file and sends these messages.
+The plugin stores the block in `~/.config/mycroft/runtime.conf`, the assistant configuration. Then it sends these messages.
 
 | Message | Data |
 | :--- | :--- |
 | `configuration.updated` | none |
-| `configuration.patch` | `config`: the full user configuration, with the `location` block |
+| `configuration.patch` | `config`: a block that holds only `location` |
 
 ## Limits
 
-- The plugin replaces the `location` block of the user configuration. A location that you set by hand does not stay.
-- When `gpsd` does not answer at start, the reader thread stops with `ConnectionRefusedError`. When `gpsd` closes the connection, the thread stops too. The plugin does not connect again. Start `gpsd`, then restart PHAL.
+- The plugin does not change `mycroft.conf`. A `location` that you set there has priority over `runtime.conf` when a service starts. The next `configuration.patch` of the plugin overrides it in the running services. To use only the GPS position, do not set `location` in `mycroft.conf`.
+- When `gpsd` does not answer, or closes the connection, the plugin tries again after 1 second. It doubles the wait after each failure, up to 60 seconds. A restart of PHAL is not necessary.
